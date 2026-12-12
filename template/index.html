@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex 3D Studio Viewer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #ece8f3; font-family: system-ui, -apple-system, sans-serif; color: #2b2438; }
+    #stage { width: 100%; height: 100%; display: block; }
+    #hud {
+      position: fixed; top: 14px; left: 14px; display: flex; flex-wrap: wrap; gap: 6px;
+      background: rgba(255, 255, 255, 0.84); backdrop-filter: blur(8px);
+      padding: 8px 10px; border-radius: 10px; box-shadow: 0 4px 16px rgba(40, 28, 66, 0.12);
+      z-index: 10; font-size: 12px;
+    }
+    #hud button {
+      border: 1px solid #d5cde3; background: #fff; color: #2b2438;
+      padding: 4px 9px; border-radius: 6px; cursor: pointer; font-size: 12px;
+    }
+    #hud button:hover, #hud button.active { background: #5a4685; color: #fff; border-color: #5a4685; }
+    #status {
+      position: fixed; bottom: 12px; left: 14px; font-size: 12px;
+      background: rgba(255, 255, 255, 0.8); padding: 4px 10px; border-radius: 6px;
+    }
+    body.headless #hud, body.headless #status { display: none !important; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./viewer/lib/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div id="hud">
+    <button data-view="front">1 正面</button>
+    <button data-view="side">2 侧面</button>
+    <button data-view="back">3 背面</button>
+    <button data-view="three_quarter">4 四分之三</button>
+    <button data-view="face">5 面部</button>
+    <button data-view="face_side">6 侧脸</button>
+    <button data-view="hand">7 手部</button>
+    <button data-view="feet">8 脚部</button>
+    <button data-view="turnaround">C 三视图</button>
+    <button id="btn-mode">M 模式: 赛璐璐</button>
+  </div>
+  <div id="status">正在加载模型...</div>
+  <script type="module" src="./viewer/viewer.js"></script>
+</body>
+</html>
